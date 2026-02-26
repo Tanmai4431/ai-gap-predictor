@@ -67,7 +67,6 @@ export default async function SelectRolePage({
                  description={role.roleDescription} 
                  level={role.roleLevel}
                  backgroundImage={role.roleCardBackgroundImage}
-                 thumbnail={role.roleThumbnailImage}
                />
             </Link>
           ))}

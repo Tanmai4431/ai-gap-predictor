@@ -30,5 +30,24 @@ export const roles = {
         ],
       },
     },
+    {
+      name: 'requiredSkills',
+      title: 'Required Skills',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description: 'List of skills required for this role for analysis',
+    },
+    {
+      name: 'recommendedProjects',
+      title: 'Recommended Projects',
+      type: 'array',
+      of: [{ type: 'string' }],
+    },
+    {
+      name: 'certifications',
+      title: 'Certifications',
+      type: 'array',
+      of: [{ type: 'string' }],
+    },
   ],
 }

@@ -44,7 +44,6 @@ export default async function SelectSectorPage({
              <SectorCard 
                title={sector.sectorTitle} 
                description={sector.sectorDescription} 
-               image={sector.sectorImage}
                backgroundImage={sector.sectorCardBackgroundImage}
              />
           </Link>

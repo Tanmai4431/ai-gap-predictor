@@ -38,7 +38,6 @@ export default async function GetStartedPage() {
              <CategoryCard 
                title={cat.categoryTitle} 
                description={cat.categoryDescription} 
-               image={cat.categoryImage}
                backgroundImage={cat.categoryCardBackgroundImage}
              />
           </Link>

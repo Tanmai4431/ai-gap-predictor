@@ -95,3 +95,25 @@ export async function getRoadmapByRole(roleId: string) {
 export async function getResourcesByRole(roleId: string) {
   return client.fetch(groq`*[_type == "learningResources" && role._ref == $roleId][0]`, { roleId })
 }
+
+export async function getAnalysisDataByRole(roleId: string) {
+  const role = await client.fetch(groq`*[_type == "roles" && _id == $roleId][0]{
+    roleTitle,
+    roleDescription,
+    requiredSkills,
+    recommendedProjects,
+    certifications
+  }`, { roleId })
+
+  const roadmap = await client.fetch(groq`*[_type == "roadmapTemplates" && role._ref == $roleId][0]{
+    roadmapTitle,
+    roadmapDescription,
+    roadmapSteps[]
+  }`, { roleId })
+
+  const resources = await client.fetch(groq`*[_type == "learningResources" && role._ref == $roleId][0]{
+    resources[]
+  }`, { roleId })
+
+  return { role, roadmap, resources }
+}

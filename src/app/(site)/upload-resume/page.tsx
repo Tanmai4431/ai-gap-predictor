@@ -32,7 +32,6 @@ export default async function UploadResumePage({
                 description={roleData.roleDescription}
                 level={roleData.roleLevel}
                 backgroundImage={roleData.roleCardBackgroundImage}
-                thumbnail={roleData.roleThumbnailImage}
                 className="hover:shadow-md border-primary"
              />
            ) : (

@@ -8,39 +8,30 @@ interface CategoryCardProps {
   title: string
   description: string
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  image?: any
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   backgroundImage?: any
   className?: string
 }
 
-export function CategoryCard({ title, description, image, backgroundImage, className }: CategoryCardProps) {
+export function CategoryCard({ title, description, backgroundImage, className }: CategoryCardProps) {
   return (
     <Card className={cn(
       "relative overflow-hidden group hover:shadow-xl transition-all duration-300 cursor-pointer h-full min-h-[300px] flex flex-col justify-end border-primary/10 hover:border-primary/30",
       className
     )}>
-      {backgroundImage && (
+      {backgroundImage ? (
         <div className="absolute inset-0">
            <SanityImage asset={backgroundImage} alt={title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-           <div className="absolute inset-0 bg-linear-to-t from-background via-background/80 to-transparent" />
+           <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
         </div>
-      )}
-      
-      {!backgroundImage && (
+      ) : (
         <div className="absolute inset-0 bg-muted/20 group-hover:bg-muted/30 transition-colors" />
       )}
 
       <CardHeader className="relative z-10">
-        {image && (
-          <div className="mb-4 h-12 w-12 relative rounded-lg overflow-hidden">
-             <SanityImage asset={image} alt={title} fill className="object-cover" />
-          </div>
-        )}
-        <CardTitle className="text-3xl font-bold">{title}</CardTitle>
+        <CardTitle className={cn("text-3xl font-bold", backgroundImage ? "text-white" : "")}>{title}</CardTitle>
       </CardHeader>
       <CardContent className="relative z-10">
-        <p className="text-muted-foreground text-lg">{description}</p>
+        <p className={cn("text-lg", backgroundImage ? "text-white/80" : "text-muted-foreground")}>{description}</p>
       </CardContent>
     </Card>
   )
